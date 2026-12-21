@@ -1,0 +1,54 @@
+// =============================================================================
+// VARIABLES & DESIGN TOKENS — EMALUNGO.DEV
+// =============================================================================
+
+// Studio Backdrop & Surface
+$bg-studio: #f5f5f7;
+$bg-surface: #ffffff;
+$border-light: rgba(29, 29, 31, 0.08);
+$border-medium: rgba(29, 29, 31, 0.14);
+
+// Typography Colors
+$text-primary: #1d1d1f;
+$text-secondary: #6e6e73;
+$text-muted: #8e8e93;
+$text-white: #ffffff;
+
+// Apple Watch Ultra Hardware Palette
+$watch-oled: #0f100f;
+$watch-bezel: #09090b;
+$titanium-hi: #34363b;
+$titanium-mid: #1c1d20;
+$titanium-dark: #101113;
+$accent-orange: #df5b22;
+$strap-green-mid: #24362b;
+
+// Watch Face — Timer Neon Lime
+$timer-bg: #0f100f;
+$timer-track: #4b5e12;
+$timer-lime: #bafa24;
+$timer-pill-bg: #292a29;
+$timer-pill-hover: #353735;
+$timer-preset-active-bg: #445317;
+$timer-preset-active-ink: #c6fa38;
+$timer-preset-ink: #b9bab7;
+
+// Purple Mobile-Inspired Premium Modal Palette (Matched to Reference Image)
+$purple-top: #a457ff;
+$purple-mid: #9038ff;
+$purple-bottom: #7b22ff;
+$purple-cta-ink: #842eff;
+$offer-green: #38ca4d;
+$offer-green-bright: #45df5b;
+
+// Typography & Motion
+$font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+$ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Shadows
+$shadow-watch: 0 26px 40px rgba(0, 0, 0, 0.55), 0 8px 18px rgba(0, 0, 0, 0.42);
+$shadow-modal: 0 36px 90px rgba(45, 10, 104, 0.45), 0 12px 28px rgba(15, 10, 30, 0.24);
+
+// Breakpoints
+$bp-mobile: 640px;
+$bp-small: 420px;

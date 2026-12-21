@@ -1,0 +1,436 @@
+// =============================================================================
+// 100VH POSTER HERO & APPLE WATCH ULTRA HARDWARE ON WRIST (CLEAN & SIMPLE)
+// =============================================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.poster-hero {
+    height: 100svh;
+    min-height: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: $bg-studio;
+    position: relative;
+    overflow: hidden;
+}
+
+.poster-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: clamp(18px, 3vh, 36px);
+    padding-inline: 20px;
+    flex-shrink: 0;
+    z-index: 3;
+}
+
+.brand-wordmark {
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: $text-primary;
+    text-transform: uppercase;
+}
+
+.hero-copy {
+    text-align: center;
+    padding-inline: 20px;
+    margin-top: clamp(10px, 2.2vh, 28px);
+    flex-shrink: 0;
+    z-index: 3;
+}
+
+.hero-title {
+    font-size: clamp(2.35rem, min(5.8vw, 6.4vh), 4.45rem);
+    font-weight: 700;
+    line-height: 0.97;
+    letter-spacing: -0.045em;
+    color: $text-primary;
+
+    span {
+        display: block;
+    }
+}
+
+.hero-subtitle {
+    margin-top: clamp(10px, 1.8vh, 20px);
+    font-size: clamp(0.88rem, min(1.5vw, 1.9vh), 1.12rem);
+    font-weight: 400;
+    color: $text-secondary;
+    letter-spacing: -0.015em;
+    max-width: 520px;
+    margin-inline: auto;
+}
+
+// =============================================================================
+// FULL-BLEED WRIST STAGE
+// =============================================================================
+.wrist-stage {
+    --watch-scale: 0.96;
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    @media (min-height: 900px) and (min-width: 960px) {
+        --watch-scale: 1.04;
+    }
+
+    @media (max-height: 820px) {
+        --watch-scale: 0.86;
+    }
+
+    @media (max-height: 720px) {
+        --watch-scale: 0.76;
+    }
+
+    @include mobile {
+        --watch-scale: 0.82;
+    }
+
+    @include small-mobile {
+        --watch-scale: 0.74;
+    }
+}
+
+.wrist-backdrop {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 54px;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    &::before {
+        top: 0;
+        background: linear-gradient(to bottom, $bg-studio 0%, rgba(245, 245, 247, 0) 100%);
+    }
+
+    &::after {
+        bottom: 0;
+        background: linear-gradient(to top, $bg-studio 0%, rgba(245, 245, 247, 0) 100%);
+    }
+}
+
+.wrist-photo {
+    width: 100%;
+    height: 122%;
+    object-fit: cover;
+    object-position: center 50%;
+    user-select: none;
+}
+
+.wrist-caption {
+    position: absolute;
+    left: clamp(18px, 6vw, 88px);
+    bottom: 28%;
+    z-index: 3;
+    font-size: 0.76rem;
+    line-height: 1.3;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.16);
+    letter-spacing: -0.01em;
+
+    @include mobile {
+        display: none;
+    }
+}
+
+// =============================================================================
+// APPLE WATCH ULTRA ASSEMBLY
+// =============================================================================
+.watch-assembly {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(var(--watch-scale));
+    transform-origin: center center;
+    user-select: none;
+    flex-shrink: 0;
+
+    &::before {
+        content: "";
+        position: absolute;
+        width: 286px;
+        height: 316px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -48%);
+        border-radius: 68px;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 45%, rgba(0, 0, 0, 0) 76%);
+        filter: blur(16px);
+        z-index: 0;
+        pointer-events: none;
+    }
+}
+
+.watch-strap {
+    position: relative;
+    width: 158px;
+    z-index: 1;
+
+    .strap-weave {
+        width: 100%;
+        height: 100%;
+        @include strap-woven-texture;
+    }
+
+    &--top {
+        height: 44px;
+        margin-bottom: -14px;
+        border-radius: 10px 10px 0 0;
+        overflow: hidden;
+        box-shadow:
+            inset 0 12px 16px rgba(0, 0, 0, 0.55),
+            0 -4px 14px rgba(0, 0, 0, 0.28);
+        clip-path: polygon(2% 0%, 98% 0%, 100% 100%, 0% 100%);
+    }
+
+    &--bottom {
+        height: 62px;
+        margin-top: -14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .strap-weave {
+            height: 44px;
+            border-radius: 0 0 8px 8px;
+            box-shadow:
+                inset 0 -5px 9px rgba(0, 0, 0, 0.55),
+                0 6px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .strap-fold {
+            width: 138px;
+            height: 18px;
+            margin-top: -1px;
+            border-radius: 0 0 7px 7px;
+            @include strap-woven-texture;
+            filter: brightness(1.06);
+            box-shadow:
+                inset 0 3px 5px rgba(0, 0, 0, 0.5),
+                inset 0 -2px 4px rgba(255, 255, 255, 0.08),
+                0 8px 16px rgba(0, 0, 0, 0.22);
+        }
+    }
+}
+
+.strap-lug {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 162px;
+    height: 10px;
+    background: linear-gradient(90deg, #0d0e10 0%, #2b2d31 50%, #0d0e10 100%);
+    z-index: 2;
+
+    &--top {
+        bottom: 6px;
+    }
+
+    &--bottom {
+        top: 6px;
+    }
+}
+
+.watch-case {
+    position: relative;
+    z-index: 3;
+    width: 266px;
+    height: 326px;
+    border-radius: 62px;
+    padding: 8px;
+    background: linear-gradient(152deg, $titanium-hi 0%, $titanium-mid 24%, $titanium-dark 62%, #26282c 100%);
+    box-shadow:
+        $shadow-watch,
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.22),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.85),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.08),
+        inset -2px 0 3px rgba(0, 0, 0, 0.65);
+
+    &::after {
+        content: "";
+        position: absolute;
+        right: -9px;
+        top: 60px;
+        width: 16px;
+        height: 174px;
+        border-radius: 0 14px 14px 0;
+        background: linear-gradient(180deg, #2b2d31 0%, #151619 52%, #24262a 100%);
+        box-shadow:
+            inset -1px 0 2px rgba(255, 255, 255, 0.14),
+            4px 6px 14px rgba(0, 0, 0, 0.48);
+        z-index: -1;
+    }
+}
+
+.case-left-hardware {
+    position: absolute;
+    left: -5px;
+    top: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 18px;
+    z-index: 2;
+}
+
+.speaker-vents {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 1px;
+
+    span {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #090a0c;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+    }
+}
+
+.action-button {
+    width: 6px;
+    height: 66px;
+    border-radius: 4px 0 0 4px;
+    background: linear-gradient(180deg, #ec6c2e 0%, $accent-orange 52%, #a83c10 100%);
+    box-shadow:
+        -2px 2px 6px rgba(0, 0, 0, 0.45),
+        inset 1px 0 1px rgba(255, 255, 255, 0.35);
+
+    &:hover {
+        filter: brightness(1.14);
+    }
+}
+
+.case-right-hardware {
+    position: absolute;
+    right: -15px;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    z-index: 4;
+}
+
+.digital-crown {
+    width: 15px;
+    height: 54px;
+    border-radius: 3px 6px 6px 3px;
+    background: linear-gradient(90deg, #131417 0%, #34373d 48%, #1d1f23 100%);
+    box-shadow:
+        3px 4px 10px rgba(0, 0, 0, 0.52),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    padding: 4px 1px;
+    display: flex;
+    align-items: stretch;
+
+    .crown-knurls {
+        width: 100%;
+        border-radius: 2px 4px 4px 2px;
+        background-image: repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.18) 0px,
+            rgba(255, 255, 255, 0.18) 1.5px,
+            rgba(0, 0, 0, 0.72) 1.5px,
+            rgba(0, 0, 0, 0.72) 4px
+        );
+    }
+
+    &:hover {
+        filter: brightness(1.2);
+    }
+}
+
+.side-button {
+    width: 8px;
+    height: 70px;
+    margin-left: 1px;
+    border-radius: 2px 5px 5px 2px;
+    background: linear-gradient(180deg, #323439 0%, #17181c 50%, #26282d 100%);
+    box-shadow:
+        2px 3px 8px rgba(0, 0, 0, 0.45),
+        inset -1px 0 1px rgba(255, 255, 255, 0.2);
+
+    &:hover {
+        filter: brightness(1.2);
+    }
+}
+
+.watch-bezel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 54px;
+    padding: 11px;
+    background: $watch-bezel;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 6px 14px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+}
+
+.watch-screen {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    border-radius: 42px;
+    background: $watch-oled;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.screen-glare {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        132deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.012) 28%,
+        transparent 44%
+    );
+    pointer-events: none;
+    z-index: 10;
+}
+
+.poster-footer {
+    flex-shrink: 0;
+    padding-bottom: clamp(16px, 2.6vh, 30px);
+    padding-inline: 20px;
+    z-index: 3;
+}
+
+.poster-domain {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: $text-secondary;
+    letter-spacing: -0.01em;
+
+    &:hover {
+        color: $text-primary;
+    }
+}

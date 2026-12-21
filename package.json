@@ -1,0 +1,12 @@
+{
+  "name": "tickpay",
+  "version": "1.0.0",
+  "description": "TickPay — Temporizador minimalista no Apple Watch com pagamento proporcional (EMALUNGO.DEV).",
+  "scripts": {
+    "sass:build": "sass assets/scss/styles.scss assets/css/styles.css --style=expanded --no-source-map",
+    "sass:watch": "sass --watch assets/scss/styles.scss:assets/css/styles.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

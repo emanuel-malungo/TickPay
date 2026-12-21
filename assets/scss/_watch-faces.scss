@@ -1,0 +1,134 @@
+// =============================================================================
+// SINGLE WATCH FACE: TEMPORIZADOR NEON LIMA
+// =============================================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.watch-face--timer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: $timer-bg;
+    padding: 12px 11px 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: $text-white;
+}
+
+.timer-ring-btn {
+    position: relative;
+    width: 100%;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    @include focus-ring($timer-lime);
+}
+
+.timer-ring-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.timer-ring-track {
+    stroke: $timer-track;
+    stroke-width: 11;
+    stroke-linecap: round;
+    fill: #0d0e0d;
+}
+
+.timer-ring-progress {
+    stroke: $timer-lime;
+    stroke-width: 11;
+    stroke-linecap: round;
+    fill: none;
+    filter: drop-shadow(0 0 6px rgba(186, 250, 36, 0.25));
+}
+
+.timer-ring-icon {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-white;
+    pointer-events: none;
+
+    svg {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+.timer-readout {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    margin-top: -2px;
+}
+
+.timer-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #c2c3bf;
+    letter-spacing: 0.01em;
+}
+
+.timer-digits {
+    font-size: 2.15rem;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: $text-white;
+    @include tabular-nums;
+}
+
+.timer-stop-btn {
+    width: 100%;
+    height: 34px;
+    border-radius: 999px;
+    background: $timer-pill-bg;
+    color: $text-white;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    @include focus-ring($timer-lime);
+
+    &:hover {
+        background: $timer-pill-hover;
+    }
+}
+
+.timer-presets {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.preset-pill {
+    height: 27px;
+    border-radius: 999px;
+    background: #232423;
+    color: $timer-preset-ink;
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    @include focus-ring($timer-lime);
+
+    &:hover {
+        background: #2f302f;
+        color: $text-white;
+    }
+
+    &.is-active {
+        background: $timer-preset-active-bg;
+        color: $timer-preset-active-ink;
+    }
+}

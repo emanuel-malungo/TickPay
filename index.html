@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EMALUNGO.DEV — Precisão do Tempo no Pulso. Temporizador minimalista no Apple Watch.">
+    <title>EMALUNGO.DEV — Precisão do Tempo no Pulso</title>
+
+    <!-- Tipografia Geométrica Minimalista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- CSS Compilado do Sass (assets/scss/styles.scss) -->
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+    <main class="poster-hero">
+        <!-- Cabeçalho Minimalista -->
+        <header class="poster-header">
+            <a href="#topo" id="topo" class="brand-wordmark" aria-label="EMALUNGO.DEV">EMALUNGO.DEV</a>
+        </header>
+
+        <!-- Título Escultural sobre Tempo e Relógio -->
+        <section class="hero-copy" aria-labelledby="hero-title">
+            <h1 class="hero-title" id="hero-title">
+                <span>Precisão</span>
+                <span>do Tempo</span>
+                <span>no Pulso</span>
+            </h1>
+            <p class="hero-subtitle">Temporizador minimalista interativo no Apple Watch.</p>
+        </section>
+
+        <!-- Palco do Pulso + Apple Watch Ultra (Apenas a Tela do Temporizador) -->
+        <section class="wrist-stage" aria-label="Apple Watch com temporizador interativo no pulso">
+            <div class="wrist-backdrop">
+                <img
+                    src="./assets/images/wrist-arm.jpg"
+                    alt="Pulso com Apple Watch Ultra"
+                    class="wrist-photo"
+                    draggable="false"
+                >
+                <span class="wrist-caption" aria-hidden="true">Design Interativo<br>EMALUNGO.DEV</span>
+            </div>
+
+            <!-- Relógio Apple Watch Ultra (Titânio Preto + Bracelete Verde) -->
+            <div class="watch-assembly" id="watchAssembly">
+                <!-- Bracelete Superior -->
+                <div class="watch-strap watch-strap--top" aria-hidden="true">
+                    <div class="strap-weave"></div>
+                    <div class="strap-lug strap-lug--top"></div>
+                </div>
+
+                <!-- Corpo em Titânio Preto -->
+                <div class="watch-case">
+                    <!-- Hardware Esquerdo: Altifalante + Botão de Ação Laranja -->
+                    <div class="case-left-hardware">
+                        <div class="speaker-vents" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <button
+                            type="button"
+                            class="action-button"
+                            id="hwActionBtn"
+                            title="Botão de Ação: Pausar ou retomar temporizador"
+                            aria-label="Botão de Ação: Pausar ou retomar temporizador"
+                        ></button>
+                    </div>
+
+                    <!-- Hardware Direito: Coroa Digital + Botão Lateral -->
+                    <div class="case-right-hardware">
+                        <button
+                            type="button"
+                            class="digital-crown"
+                            id="hwCrownBtn"
+                            title="Coroa Digital: Alternar duração (5, 10, 15 min)"
+                            aria-label="Coroa Digital: Alternar duração"
+                        >
+                            <span class="crown-knurls" aria-hidden="true"></span>
+                        </button>
+                        <button
+                            type="button"
+                            class="side-button"
+                            id="hwSideBtn"
+                            title="Botão Lateral: Parar e abrir pagamento"
+                            aria-label="Botão Lateral: Parar e abrir pagamento"
+                        ></button>
+                    </div>
+
+                    <!-- Aro de Safira + Ecrã OLED (Temporizador Neon Lima) -->
+                    <div class="watch-bezel">
+                        <div class="watch-screen" id="watchScreen">
+                            <div class="screen-glare" aria-hidden="true"></div>
+
+                            <div class="watch-face watch-face--timer" id="faceTimer">
+                                <!-- Anel Retangular Arredondado + Botão Play/Pause -->
+                                <button
+                                    type="button"
+                                    class="timer-ring-btn"
+                                    id="timerToggleBtn"
+                                    aria-label="Pausar ou retomar temporizador"
+                                >
+                                    <svg class="timer-ring-svg" viewBox="0 0 186 112" fill="none" aria-hidden="true">
+                                        <path
+                                            class="timer-ring-track"
+                                            d="M 93 9 H 151 A 26 26 0 0 1 177 35 V 77 A 26 26 0 0 1 151 103 H 35 A 26 26 0 0 1 9 77 V 35 A 26 26 0 0 1 35 9 H 93"
+                                        />
+                                        <path
+                                            class="timer-ring-progress"
+                                            id="timerProgressPath"
+                                            d="M 93 9 H 151 A 26 26 0 0 1 177 35 V 77 A 26 26 0 0 1 151 103 H 35 A 26 26 0 0 1 9 77 V 35 A 26 26 0 0 1 35 9 H 93"
+                                        />
+                                    </svg>
+                                    <span class="timer-ring-icon" id="timerRingIcon" aria-hidden="true">
+                                        <svg viewBox="0 0 36 36" fill="currentColor">
+                                            <rect x="8" y="6" width="7" height="24" rx="2.5"></rect>
+                                            <rect x="21" y="6" width="7" height="24" rx="2.5"></rect>
+                                        </svg>
+                                    </span>
+                                </button>
+
+                                <!-- Etiqueta + Leitura Digital do Temporizador -->
+                                <div class="timer-readout">
+                                    <span class="timer-label">Temporizador</span>
+                                    <output class="timer-digits" id="timerDigits">02:25</output>
+                                </div>
+
+                                <!-- Botão Parar -> Abre Modal de Pagamento -->
+                                <button type="button" class="timer-stop-btn" id="timerStopBtn">Parar</button>
+
+                                <!-- Predefinições 5 min / 10 min / 15 min -->
+                                <div class="timer-presets" role="group" aria-label="Durações predefinidas">
+                                    <button type="button" class="preset-pill is-active" data-minutes="5">5 min</button>
+                                    <button type="button" class="preset-pill" data-minutes="10">10 min</button>
+                                    <button type="button" class="preset-pill" data-minutes="15">15 min</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bracelete Inferior -->
+                <div class="watch-strap watch-strap--bottom" aria-hidden="true">
+                    <div class="strap-lug strap-lug--bottom"></div>
+                    <div class="strap-weave"></div>
+                    <div class="strap-fold"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rodapé Minimalista -->
+        <footer class="poster-footer">
+            <a href="#topo" class="poster-domain">emalungo.dev</a>
+        </footer>
+    </main>
+
+    <!-- =========================================================================
+         MODAL DE PAGAMENTO (DESIGN ROXO ESTILO APP MOBILE + DADOS REAIS)
+         Sem emojis, sem animações pesadas e sem botão de confirmação de pagamento
+         ========================================================================= -->
+    <div class="modal-overlay" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-card modal-card--purple" id="modalCard">
+            <div class="modal-sunburst" aria-hidden="true"></div>
+            <div class="modal-vignette" aria-hidden="true"></div>
+
+            <!-- Barra Superior -->
+            <div class="modal-topbar">
+                <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Fechar janela">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <span class="modal-tariff-chip">100 Kz / min</span>
+            </div>
+
+            <!-- Hero Visual: Texto Grande Atrás + Caixa 3D Transparente à Frente -->
+            <div class="modal-offer-hero">
+                <div class="offer-bg-wording" aria-hidden="true">
+                    <span>PAGAR</span>
+                    <span>TEMPO</span>
+                </div>
+                <div class="offer-gift-stage">
+                    <img
+                        src="./assets/images/gift-box-purple.png"
+                        alt="Caixa de oferta 3D"
+                        class="offer-gift-img"
+                        draggable="false"
+                    >
+                </div>
+                <span class="offer-green-badge mono" id="modalElapsedBadge">02:35 UTILIZADOS</span>
+            </div>
+
+            <!-- Valor Dinâmico Principal + Subtítulo -->
+            <div class="modal-price-headline">
+                <h2 class="modal-amount-title" id="modalTitle">
+                    <span class="mono" id="modalAmount">260 Kz</span>
+                </h2>
+                <p class="modal-price-sub" id="modalPriceSub">
+                    Plano 5 min · <span class="sub-muted">EMANUEL MALUNGO</span>
+                </p>
+            </div>
+
+            <!-- Lista de Dados de Pagamento com Ícones SVG Minimalistas -->
+            <ul class="payment-checklist" aria-label="Dados para pagamento">
+                <li class="check-row is-copyable" data-copy="10116" data-copy-label="Entidade 10116" tabindex="0" role="button" title="Clique para copiar a Entidade">
+                    <span class="check-row__left">
+                        <span class="row-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l9 5H3l9-5z"></path>
+                            </svg>
+                        </span>
+                        <span class="row-text">Entidade: <strong class="mono">10116</strong></span>
+                    </span>
+                    <span class="check-row__right">
+                        <span class="copy-hint">Copiar</span>
+                        <span class="green-check" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline>
+                            </svg>
+                        </span>
+                    </span>
+                </li>
+
+                <li class="check-row is-copyable" data-copy="952699046" data-copy-label="Referência 952699046" tabindex="0" role="button" title="Clique para copiar a Referência">
+                    <span class="check-row__left">
+                        <span class="row-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                                <path d="M8 8h8M8 12h8M8 16h5"></path>
+                            </svg>
+                        </span>
+                        <span class="row-text">Referência: <strong class="mono">952 699 046</strong></span>
+                    </span>
+                    <span class="check-row__right">
+                        <span class="copy-hint">Copiar</span>
+                        <span class="green-check" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline>
+                            </svg>
+                        </span>
+                    </span>
+                </li>
+
+                <li class="check-row is-copyable" data-copy="975446726" data-copy-label="Express 975446726" tabindex="0" role="button" title="Clique para copiar o Multicaixa Express">
+                    <span class="check-row__left">
+                        <span class="row-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </span>
+                        <span class="row-text">Express: <strong class="mono">975 446 726</strong></span>
+                    </span>
+                    <span class="check-row__right">
+                        <span class="copy-hint">Copiar</span>
+                        <span class="green-check" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline>
+                            </svg>
+                        </span>
+                    </span>
+                </li>
+
+                <li class="check-row">
+                    <span class="check-row__left">
+                        <span class="row-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path>
+                            </svg>
+                        </span>
+                        <span class="row-text">Titular: <strong>EMANUEL MALUNGO</strong></span>
+                    </span>
+                    <span class="check-row__right">
+                        <span class="green-check" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline>
+                            </svg>
+                        </span>
+                    </span>
+                </li>
+
+                <li class="check-row">
+                    <span class="check-row__left">
+                        <span class="row-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15.5 14"></polyline>
+                            </svg>
+                        </span>
+                        <span class="row-text">Tempo Parado: <strong class="mono" id="modalElapsedInline">02:35</strong> (<span id="modalPresetInline">5 min</span>)</span>
+                    </span>
+                    <span class="check-row__right">
+                        <span class="green-check" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline>
+                            </svg>
+                        </span>
+                    </span>
+                </li>
+            </ul>
+
+            <!-- 4 Caixas Translúcidas de Validade da Referência -->
+            <div class="offer-countdown-wrap" aria-label="Validade da sessão de pagamento">
+                <div class="countdown-boxes">
+                    <span class="cd-box mono" id="cdHours">00</span>
+                    <span class="cd-sep" aria-hidden="true">:</span>
+                    <span class="cd-box mono" id="cdMins">14</span>
+                    <span class="cd-sep" aria-hidden="true">:</span>
+                    <span class="cd-box mono" id="cdSecs">59</span>
+                    <span class="cd-sep" aria-hidden="true">:</span>
+                    <span class="cd-box mono" id="cdCentis">00</span>
+                </div>
+                <p class="countdown-caption">REFERÊNCIA VÁLIDA PARA ESTA SESSÃO</p>
+            </div>
+
+            <!-- Botão Branco Principal (Copiar Dados) -->
+            <button type="button" class="modal-white-cta" id="copyAllPaymentBtn">
+                COPIAR DADOS DE PAGAMENTO
+            </button>
+
+            <!-- Rodapé Discreto do Modal -->
+            <p class="modal-helper-note">
+                Pague por Referência (10116) ou MCX Express (975 446 726) para EMANUEL MALUNGO.
+            </p>
+            <div class="modal-footer-links">
+                <button type="button" id="resumeTimerBtn">Retomar Temporizador</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" id="resetTimerBtn">Reiniciar</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" id="closeModalLinkBtn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Discreto -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Script Principal (Puro JS, sem GSAP ou Three.js) -->
+    <script src="./assets/js/script.js"></script>
+</body>
+</html>

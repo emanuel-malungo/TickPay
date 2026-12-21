@@ -1,0 +1,55 @@
+// =============================================================================
+// MIXINS & HELPERS
+// =============================================================================
+@use "variables" as *;
+
+@mixin mobile {
+    @media (max-width: $bp-mobile) {
+        @content;
+    }
+}
+
+@mixin small-mobile {
+    @media (max-width: $bp-small) {
+        @content;
+    }
+}
+
+@mixin focus-ring($color: $timer-lime) {
+    &:focus-visible {
+        outline: 2px solid $color;
+        outline-offset: 2px;
+    }
+}
+
+@mixin tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+@mixin strap-woven-texture {
+    background-color: $strap-green-mid;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.075) 0px,
+            rgba(255, 255, 255, 0.075) 1.5px,
+            rgba(0, 0, 0, 0.34) 1.5px,
+            rgba(0, 0, 0, 0.34) 3.5px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 2px,
+            rgba(0, 0, 0, 0.22) 2px,
+            rgba(0, 0, 0, 0.22) 4.5px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.5) 0%,
+            rgba(255, 255, 255, 0.06) 14%,
+            rgba(255, 255, 255, 0.08) 50%,
+            rgba(255, 255, 255, 0.06) 86%,
+            rgba(0, 0, 0, 0.52) 100%
+        );
+}
